@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15121d">
+  <title>Love in Letters · Word Portrait</title>
+  <style>/*__STYLES__*/</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Love in Letters home"><span class="brand-mark">✦</span> Love in Letters</a>
+    <div class="top-actions">
+      <button type="button" class="quiet" id="editToggle">Hide editor</button>
+      <button type="button" class="button primary" id="exportGift">Save gift page <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="experience" aria-label="Animated word portrait">
+      <div class="stage" id="stage">
+        <canvas id="scene" tabindex="0" aria-label="Interactive portrait made of words. Use plus and minus to zoom, arrow keys to pan, Enter to select the center word."></canvas>
+        <div class="stage-copy" id="stageCopy">
+          <p class="small-label" id="stageLabel">A message for someone special</p>
+          <h1 id="introText">I love you.</h1>
+          <p class="stage-sub" id="stageSub">Sixty languages, one feeling.</p>
+        </div>
+        <div class="language-card" id="languageCard" hidden>
+          <span id="languageName"></span>
+          <strong id="languagePhrase"></strong>
+          <small>“I love you”</small>
+        </div>
+        <div class="end-copy" id="endCopy" hidden><h2 id="endTitle"></h2><p id="endNote"></p></div>
+        <div class="stage-foot"><span id="phaseLabel">The first words</span><span id="wordCount">60 languages</span></div>
+      </div>
+      <div class="transport">
+        <button class="icon-button" id="playPause" aria-label="Pause animation" title="Play / pause">Ⅱ</button>
+        <button class="icon-button" id="replay" aria-label="Replay animation" title="Replay">↻</button>
+        <input id="timeline" type="range" min="0" max="8000" value="0" step="10" aria-label="Animation position">
+        <span id="timeDisplay">0:00</span>
+        <button class="icon-button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+        <button class="icon-button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+        <button class="icon-button" id="resetView" aria-label="Fit portrait" title="Fit portrait">⤢</button>
+      </div>
+      <p class="hint">After the reveal, tap a word to discover its language. Drag or scroll to explore.</p>
+    </section>
+    <aside class="editor" id="editor">
+      <div class="editor-heading"><h2>Make it yours.</h2><p>Turn a favorite photo into a message they can explore.</p></div>
+      <label class="upload" for="photoInput" id="uploadBox">
+        <span class="upload-icon" aria-hidden="true">＋</span>
+        <span><strong id="photoName">Choose a photo</strong><small>JPG, PNG or WebP · stays on this device</small></span>
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" class="visually-hidden">
+      </label>
+      <button id="demoButton" class="text-button" type="button">Use demo heart instead</button>
+      <div class="field"><label for="recipient">For</label><input id="recipient" type="text" placeholder="Someone special" maxlength="60"></div>
+      <div class="field"><label for="note">Your message</label><textarea id="note" maxlength="240" rows="3" placeholder="Every language leads back to you."></textarea></div>
+      <div class="field"><label for="palette">Color mood</label><select id="palette"><option value="rose">Rose dusk</option><option value="gold">Candlelight</option><option value="blue">Moonlight</option></select></div>
+      <div class="field"><label for="fit">Photo framing</label><select id="fit"><option value="cover">Fill the portrait</option><option value="contain">Show the entire photo</option></select></div>
+      <div class="editor-actions">
+        <button class="button primary" id="makeButton" type="button">Play reveal <span>▶</span></button>
+        <button class="button secondary" id="saveImage" type="button">Save portrait PNG</button>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite">No sign-up or server required.</p>
+    </aside>
+  </main>
+  <script id="giftData" type="application/json">null</script>
+  <script id="languagesSource">/*__LANGUAGES__*/</script>
+  <script id="appSource">/*__APP__*/</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15121d">
+  <title>Love in Letters · Word Portrait</title>
+  <style>:root{color-scheme:dark;--bg:#15121d;--panel:#201c29;--border:#393341;--fg:#f6eff7;--muted:#ada4b6;--accent:#f0b1c8;--accent-text:#271424;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 5%,#302334 0,transparent 40%),var(--bg);color:var(--fg);min-height:100dvh}
+button,input,textarea,select{font:inherit}
+button,a,input,textarea,select{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.55}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.topbar{height:72px;padding:0 clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:14px}
+.brand{color:var(--fg);text-decoration:none;font-weight:650;letter-spacing:-.04em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand-mark{font-size:28px;color:var(--accent);line-height:1}
+.top-actions{display:flex;align-items:center;gap:12px}
+.button{border:1px solid transparent;border-radius:10px;padding:12px 15px;font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .2s}
+.primary{background:var(--accent);color:var(--accent-text)}
+.primary:hover{background:#ffd1e0}
+.secondary{background:transparent;border-color:var(--border);color:var(--fg);justify-content:center}
+.secondary:hover,.quiet:hover,.icon-button:hover{background:#393043}
+.quiet,.text-button{background:transparent;border:0;color:var(--muted);padding:9px 7px;border-radius:6px;font-size:13px}
+.text-button{color:var(--accent);text-align:left;padding:7px 0;margin-top:0}
+.layout{max-width:1320px;padding:28px clamp(16px,3.5vw,44px) 32px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,330px);align-items:start;gap:32px}
+.experience{min-width:0}
+.stage{height:clamp(360px,69vh,760px);min-height:360px;position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at center,#28202e,#100e17 75%);border:1px solid #443649;isolation:isolate}
+.stage::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 85px 8px #100b1866;border-radius:inherit}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.stage-copy,.end-copy{position:absolute;text-align:center;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;pointer-events:none;padding:18px;transition:opacity .18s}
+.small-label{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:650;color:#ddbed0;margin:0 0 19px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(45px,8vw,96px);font-weight:400;letter-spacing:-.055em;line-height:1.05;margin:0;color:#fff0ed;text-shadow:0 0 32px #f4a9c399}
+.stage-sub{font-size:14px;letter-spacing:.02em;color:#e5cbd9;margin:19px 0 0}
+.end-copy{inset:auto 18px 42px;background:linear-gradient(transparent,#14101df0);border-radius:12px;padding:32px 12px 14px;text-shadow:0 1px 6px #000}
+.end-copy h2{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);font-weight:400;margin:0 0 6px}
+.end-copy p{font-size:14px;line-height:1.45;margin:0;max-width:34em;overflow-wrap:anywhere;white-space:pre-wrap;color:#e8dce8}
+.stage-foot{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(transparent,#100e17e8);padding:24px 17px 12px;z-index:3;color:#dfc9d9;font-size:10px;letter-spacing:.07em;text-transform:uppercase;pointer-events:none}
+.language-card{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:4;min-width:135px;max-width:calc(100% - 28px);padding:11px 17px;background:#1d1626ee;border:1px solid #f0b1c855;border-radius:12px;box-shadow:0 8px 28px #0007;text-align:center;pointer-events:none}
+.language-card span,.language-card small{display:block;font-size:11px;color:#dfb4c9}
+.language-card strong{font-size:18px;display:block;margin:5px 0;overflow-wrap:anywhere}
+.transport{display:flex;gap:9px;align-items:center;padding:13px 0}
+.icon-button{border:1px solid var(--border);color:var(--fg);border-radius:9px;min-width:36px;height:36px;background:transparent;font-size:20px;display:grid;place-items:center;padding:0}
+#timeline{accent-color:var(--accent);flex:1;min-width:25px}
+#timeDisplay{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:30px}
+.hint{margin:3px 0;color:var(--muted);font-size:12px;text-align:center;line-height:1.5}
+.editor{padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:18px;display:flex;flex-direction:column;gap:14px}
+.editor-heading h2{font-family:Georgia,serif;font-weight:400;font-size:29px;letter-spacing:-.035em;margin:0}
+.editor-heading p{font-size:13px;color:var(--muted);line-height:1.5;margin:7px 0 2px}
+.upload{display:flex;align-items:center;gap:12px;border:1px dashed #776478;border-radius:12px;padding:15px 12px;cursor:pointer;background:#30263744}
+.upload:hover,.upload.dragover{border-color:var(--accent);background:#4b2d43}
+.upload-icon{width:39px;height:39px;flex:0 0 39px;border-radius:9px;display:grid;place-items:center;font-size:24px;background:#432d42;color:var(--accent)}
+.upload strong,.upload small{display:block;overflow-wrap:anywhere}
+.upload strong{font-size:13px}
+.upload small{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.upload:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;font-weight:600}
+.field input,.field textarea,.field select{background:#17131f;border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--fg);outline-offset:2px;width:100%;font-size:13px}
+.field textarea{resize:vertical;min-height:65px;max-height:160px}
+.field input::placeholder,.field textarea::placeholder{color:#8c8296}
+.editor-actions{display:grid;gap:8px;margin-top:4px}
+.notice{color:var(--muted);font-size:11px;line-height:1.5;min-height:16px;margin:0}
+body.viewer .editor{display:none}
+body.viewer .layout{grid-template-columns:1fr;max-width:980px}
+body.gift #exportGift,body.gift #editToggle{display:none}
+body.gift .topbar{justify-content:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:22px;padding-top:16px;max-width:600px}.stage{height:min(66vh,630px)}.topbar{height:62px}.top-actions{gap:5px}.top-actions .button{font-size:11px;padding:10px}.quiet{font-size:11px}.brand{font-size:14px}.editor{padding:19px}.hint{font-size:11px}}
+@media(max-width:380px){.topbar{padding:0 10px}.top-actions .button span{display:none}.top-actions .quiet{padding:5px}.brand{gap:4px}.brand-mark{font-size:20px}.transport{gap:5px}.icon-button{min-width:31px;height:33px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.small-label{max-width:100%;overflow-wrap:anywhere}
+.end-copy h2{max-width:100%;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Love in Letters home"><span class="brand-mark">✦</span> Love in Letters</a>
+    <div class="top-actions">
+      <button type="button" class="quiet" id="editToggle">Hide editor</button>
+      <button type="button" class="button primary" id="exportGift">Save gift page <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="experience" aria-label="Animated word portrait">
+      <div class="stage" id="stage">
+        <canvas id="scene" tabindex="0" aria-label="Interactive portrait made of words. Use plus and minus to zoom, arrow keys to pan, Enter to select the center word."></canvas>
+        <div class="stage-copy" id="stageCopy">
+          <p class="small-label" id="stageLabel">A message for someone special</p>
+          <h1 id="introText">I love you.</h1>
+          <p class="stage-sub" id="stageSub">Sixty languages, one feeling.</p>
+        </div>
+        <div class="language-card" id="languageCard" hidden>
+          <span id="languageName"></span>
+          <strong id="languagePhrase"></strong>
+          <small>“I love you”</small>
+        </div>
+        <div class="end-copy" id="endCopy" hidden><h2 id="endTitle"></h2><p id="endNote"></p></div>
+        <div class="stage-foot"><span id="phaseLabel">The first words</span><span id="wordCount">60 languages</span></div>
+      </div>
+      <div class="transport">
+        <button class="icon-button" id="playPause" aria-label="Pause animation" title="Play / pause">Ⅱ</button>
+        <button class="icon-button" id="replay" aria-label="Replay animation" title="Replay">↻</button>
+        <input id="timeline" type="range" min="0" max="8000" value="0" step="10" aria-label="Animation position">
+        <span id="timeDisplay">0:00</span>
+        <button class="icon-button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+        <button class="icon-button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+        <button class="icon-button" id="resetView" aria-label="Fit portrait" title="Fit portrait">⤢</button>
+      </div>
+      <p class="hint">After the reveal, tap a word to discover its language. Drag or scroll to explore.</p>
+    </section>
+    <aside class="editor" id="editor">
+      <div class="editor-heading"><h2>Make it yours.</h2><p>Turn a favorite photo into a message they can explore.</p></div>
+      <label class="upload" for="photoInput" id="uploadBox">
+        <span class="upload-icon" aria-hidden="true">＋</span>
+        <span><strong id="photoName">Choose a photo</strong><small>JPG, PNG or WebP · stays on this device</small></span>
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" class="visually-hidden">
+      </label>
+      <button id="demoButton" class="text-button" type="button">Use demo heart instead</button>
+      <div class="field"><label for="recipient">For</label><input id="recipient" type="text" placeholder="Someone special" maxlength="60"></div>
+      <div class="field"><label for="note">Your message</label><textarea id="note" maxlength="240" rows="3" placeholder="Every language leads back to you."></textarea></div>
+      <div class="field"><label for="palette">Color mood</label><select id="palette"><option value="rose">Rose dusk</option><option value="gold">Candlelight</option><option value="blue">Moonlight</option></select></div>
+      <div class="field"><label for="fit">Photo framing</label><select id="fit"><option value="cover">Fill the portrait</option><option value="contain">Show the entire photo</option></select></div>
+      <div class="editor-actions">
+        <button class="button primary" id="makeButton" type="button">Play reveal <span>▶</span></button>
+        <button class="button secondary" id="saveImage" type="button">Save portrait PNG</button>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite">No sign-up or server required.</p>
+    </aside>
+  </main>
+  <script id="giftData" type="application/json">null</script>
+  <script id="languagesSource">// Common translations; wording may vary by dialect, gender and context.
+const LANGUAGES = [
+  ["English","I love you"],["Hindi","मुझे तुमसे प्यार है"],["Spanish","Te amo"],
+  ["French","Je t’aime"],["Italian","Ti amo"],["German","Ich liebe dich"],
+  ["Portuguese","Eu te amo"],["Russian","Я тебя люблю"],["Japanese","愛してる"],
+  ["Korean","사랑해"],["Mandarin Chinese","我爱你"],["Arabic","أحبك"],
+  ["Bengali","আমি তোমাকে ভালোবাসি"],["Urdu","مجھے تم سے محبت ہے"],
+  ["Tamil","நான் உன்னை காதலிக்கிறேன்"],["Telugu","నేను నిన్ను ప్రేమిస్తున్నాను"],
+  ["Marathi","माझं तुझ्यावर प्रेम आहे"],["Gujarati","હું તને પ્રેમ કરું છું"],
+  ["Punjabi","ਮੈਨੂੰ ਤੇਰੇ ਨਾਲ ਪਿਆਰ ਹੈ"],["Malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],
+  ["Kannada","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],["Nepali","म तिमीलाई माया गर्छु"],
+  ["Odia","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],["Assamese","মই তোমাক ভাল পাওঁ"],
+  ["Dutch","Ik hou van jou"],["Swedish","Jag älskar dig"],["Norwegian","Jeg elsker deg"],
+  ["Danish","Jeg elsker dig"],["Finnish","Rakastan sinua"],["Icelandic","Ég elska þig"],
+  ["Polish","Kocham cię"],["Czech","Miluji tě"],["Slovak","Ľúbim ťa"],
+  ["Hungarian","Szeretlek"],["Romanian","Te iubesc"],["Greek","Σ’ αγαπώ"],
+  ["Turkish","Seni seviyorum"],["Ukrainian","Я тебе кохаю"],["Bulgarian","Обичам те"],
+  ["Croatian","Volim te"],["Serbian","Волим те"],["Slovenian","Ljubim te"],
+  ["Lithuanian","Aš tave myliu"],["Latvian","Es tevi mīlu"],["Estonian","Ma armastan sind"],
+  ["Albanian","Të dua"],["Irish","Tá grá agam duit"],["Welsh","Rwy’n dy garu"],
+  ["Basque","Maite zaitut"],["Catalan","T’estimo"],["Hebrew","אני אוהב אותך"],
+  ["Persian","دوستت دارم"],["Thai","รักคุณ"],["Vietnamese","Anh yêu em"],
+  ["Indonesian","Aku cinta kamu"],["Malay","Saya cinta awak"],["Filipino","Mahal kita"],
+  ["Swahili","Nakupenda"],["Afrikaans","Ek is lief vir jou"],["Esperanto","Mi amas vin"]
+];
+</script>
+  <script id="appSource">"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const W = 2160, H = 2700, ROW = 10.6, FONT = 8.7, DURATION = 8000;
+  const font = `600 ${FONT}px Georgia, "Noto Serif", "Nirmala UI", "Arial Unicode MS", serif`;
+  const colors = {
+    rose: {dark:[15,11,23],mid:[191,103,147],light:[255,236,232],glow:"#ffb6d4"},
+    gold: {dark:[15,10,7],mid:[190,112,59],light:[255,241,198],glow:"#ffc67f"},
+    blue: {dark:[9,13,28],mid:[100,132,203],light:[226,242,255],glow:"#a4ccff"}
+  };
+  const cap = (v,min,max) => Math.max(min, Math.min(max,v));
+  const ease = t => {t=cap(t,0,1);return t*t*(3-2*t)};
+  const canvas = $("scene"), ctx = canvas.getContext("2d");
+  const makeCanvas = (w,h) => Object.assign(document.createElement("canvas"),{width:w,height:h});
+  const glyphs = makeCanvas(W,H), field = makeCanvas(W,H), portrait = makeCanvas(W,H);
+  let rows=[], totalWords=0, imageSource=null, imageData="", sourceName="Demo heart";
+  let started=false, playing=false, progress=0, last=0, zoom=1, centerX=W/2, centerY=H/2;
+  let viewport={w:1,h:1,scale:1,dpr:1}, selected=null, dragging=null, raf=0, job=0;
+  let giftMode=false, runningBuild=false;
+  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function rng(seed) {
+    return () => {seed = (Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  }
+  function buildGlyphs(){
+    const g=glyphs.getContext("2d");g.clearRect(0,0,W,H);g.font=font;g.textBaseline="middle";g.fillStyle="#fff";
+    const random=rng(123456); rows=[];totalWords=0;
+    const widths=LANGUAGES.map(([_,phrase])=>Math.max(12,g.measureText(phrase).width));
+    for(let i=0;i<Math.floor(H/ROW);i++){
+      let x=-random()*25,y=(i+0.54)*ROW,line=[];
+      while(x<W){
+        const id=Math.floor(random()*LANGUAGES.length), width=widths[id], phrase=LANGUAGES[id][1];
+        // The canvas handles text shaping for complex scripts. Left anchor is consistent with hit testing.
+        g.textAlign="left";g.direction="ltr";g.fillText(phrase,x,y);
+        line.push({x,y,width,id});totalWords++;x+=width+2+random()*2.5;
+      }
+      rows.push(line);
+    }
+  }
+
+  // An original demo artwork, rather than someone else's portrait.
+  function demoHeart(){
+    const c=makeCanvas(620,775), g=c.getContext("2d");
+    const bg=g.createRadialGradient(310,390,40,310,390,430);
+    bg.addColorStop(0,"#47313d");bg.addColorStop(1,"#100e17");g.fillStyle=bg;g.fillRect(0,0,620,775);
+    const grad=g.createLinearGradient(100,200,510,590);
+    grad.addColorStop(0,"#fff6ef");grad.addColorStop(.37,"#ffd4da");grad.addColorStop(.72,"#da789d");grad.addColorStop(1,"#765377");
+    g.save();g.shadowColor="#efa4ca";g.shadowBlur=34;g.fillStyle=grad;
+    g.beginPath();g.moveTo(310,584);
+    g.bezierCurveTo(257,544,84,408,83,301);
+    g.bezierCurveTo(82,195,213,151,310,251);
+    g.bezierCurveTo(406,151,538,195,537,301);
+    g.bezierCurveTo(536,408,363,544,310,584);g.closePath();g.fill();g.restore();
+    g.fillStyle="#f1d4e3";
+    const random=rng(73);for(let i=0;i<90;i++){
+      const x=random()*620,y=random()*775;if((x-310)**2+(y-385)**2<24000)continue;
+      g.globalAlpha=.16+random()*.52;g.beginPath();g.arc(x,y,.7+random()*1.5,0,2*Math.PI);g.fill();
+    }g.globalAlpha=1;
+    return c;
+  }
+  function dimensions(source){return [source.naturalWidth||source.width,source.naturalHeight||source.height]}
+  function drawFramed(g, source, w,h,fit){
+    const [sw,sh]=dimensions(source);const s=fit==="contain"?Math.min(w/sw,h/sh):Math.max(w/sw,h/sh);
+    g.fillStyle="#10101a";g.fillRect(0,0,w,h);
+    g.drawImage(source,(w-sw*s)/2,(h-sh*s)/2,sw*s,sh*s);
+  }
+  function mixRGB(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+  function buildTextures(){
+    const palette=colors[$("palette").value]||colors.rose;
+    const f=field.getContext("2d");f.globalCompositeOperation="source-over";f.clearRect(0,0,W,H);
+    f.drawImage(glyphs,0,0);f.globalCompositeOperation="source-in";
+    const gradient=f.createLinearGradient(0,0,W,H);gradient.addColorStop(0,"rgb("+palette.mid.join(",")+")");gradient.addColorStop(.48,"rgb("+palette.light.join(",")+")");gradient.addColorStop(1,"rgb("+palette.mid.join(",")+")");
+    f.fillStyle=gradient;f.fillRect(0,0,W,H);f.globalCompositeOperation="source-over";
+    // A tone map of the uploaded image colors every glyph. No photo layer is shown.
+    const sample=makeCanvas(720,900), s=sample.getContext("2d",{willReadFrequently:true});
+    drawFramed(s,imageSource||demoHeart(),sample.width,sample.height,$("fit").value);
+    const pixels=s.getImageData(0,0,sample.width,sample.height), data=pixels.data;
+    for(let i=0;i<data.length;i+=4){
+      const l=(.2126*data[i]+.7152*data[i+1]+.0722*data[i+2])/255;
+      const t=Math.pow(cap((l-.045)/.90,0,1),.82);
+      const rgb=t<.58?mixRGB(palette.dark,palette.mid,t/.58):mixRGB(palette.mid,palette.light,(t-.58)/.42);
+      data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];data[i+3]=255;
+    }
+    s.putImageData(pixels,0,0);
+    const p=portrait.getContext("2d");p.globalCompositeOperation="source-over";p.clearRect(0,0,W,H);p.drawImage(glyphs,0,0);
+    p.globalCompositeOperation="source-in";p.drawImage(sample,0,0,W,H);p.globalCompositeOperation="source-over";
+    $("wordCount").textContent=totalWords.toLocaleString()+" phrases · "+LANGUAGES.length+" languages";
+  }
+  function resize(){
+    const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    viewport={w:Math.max(1,r.width),h:Math.max(1,r.height),dpr,scale:Math.min(r.width/W,r.height/H)};
+    canvas.width=Math.round(viewport.w*dpr);canvas.height=Math.round(viewport.h*dpr);render();
+  }
+  function applyCamera(){
+    if(progress>=DURATION)return;
+    const t=progress/DURATION;
+    // Smooth exponential zoom provides a fly-out from readable letters to the full mosaic.
+    zoom=Math.exp(Math.log(42)*(1-ease((t-.11)/.67)));
+    centerX=W*(.52-.02*ease(t));centerY=H*(.43+.07*ease(t));
+  }
+  function clampCenter(){
+    const scale=viewport.scale*zoom,halfW=viewport.w/(2*scale),halfH=viewport.h/(2*scale);
+    centerX=halfW>=W/2?W/2:cap(centerX,halfW,W-halfW);
+    centerY=halfH>=H/2?H/2:cap(centerY,halfH,H-halfH);
+  }
+  function screenToWorld(x,y){
+    const scale=viewport.scale*zoom;
+    return {x:centerX+(x-viewport.w/2)/scale,y:centerY+(y-viewport.h/2)/scale};
+  }
+  function render(){
+    const {w,h,scale,dpr}=viewport,t=progress/DURATION;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    if(!started)return;
+    const worldScale=scale*zoom;
+    ctx.save();ctx.translate(w/2,h/2);ctx.scale(worldScale,worldScale);ctx.translate(-centerX,-centerY);
+    const opacity=ease((t-.07)/.12),mosaic=ease((t-.31)/.39);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+    if(mosaic<1){ctx.globalAlpha=opacity*(1-mosaic);ctx.drawImage(field,0,0);}
+    if(mosaic>0){ctx.globalAlpha=opacity*mosaic;ctx.drawImage(portrait,0,0);}
+    ctx.globalAlpha=1;
+    if(selected){
+      const {x,y,width,id}=selected;const glow=colors[$("palette").value]?.glow||colors.rose.glow;
+      // Light spill around the selected text, then redraw its actual phrase in full brightness.
+      const halo=ctx.createRadialGradient(x+width/2,y,0,x+width/2,y,Math.max(width,16)*1.7);
+      halo.addColorStop(0,glow+"66");halo.addColorStop(1,glow+"00");
+      ctx.fillStyle=halo;ctx.fillRect(x-width*2,y-width*2,width*5,width*4);
+      ctx.font=font;ctx.textAlign="left";ctx.textBaseline="middle";ctx.direction="ltr";
+      ctx.fillStyle="#fff";ctx.shadowColor=glow;ctx.shadowBlur=9;ctx.fillText(LANGUAGES[id][1],x,y);ctx.shadowBlur=0;
+    }
+    ctx.restore();
+    const intro=1-ease((t-.09)/.15);
+    $("stageCopy").hidden=intro<.01;$("stageCopy").style.opacity=intro;
+    $("endCopy").hidden=!(t>=.94&&zoom<=1.05&&!selected&&($("recipient").value.trim()||$("note").value.trim()));
+    $("phaseLabel").textContent=t<.15?"The first words":t<.44?"Across every language":t<.90?"A picture takes shape":"Explore the portrait";
+    $("timeline").value=progress;
+    $("timeDisplay").textContent="0:"+String(Math.floor(progress/1000)).padStart(2,"0");
+    $("playPause").textContent=playing?"Ⅱ":"▶";
+    $("playPause").setAttribute("aria-label",playing?"Pause animation":"Play animation");
+  }
+  function tick(now){
+    raf=0;if(!playing)return;
+    if(!last)last=now;
+    progress=Math.min(DURATION,progress+Math.max(0,now-last));last=now;
+    if(progress<DURATION)applyCamera();
+    else {playing=false;zoom=1;centerX=W/2;centerY=H/2;}
+    render();if(playing)raf=requestAnimationFrame(tick);
+  }
+  function stop(){playing=false;last=0;if(raf)cancelAnimationFrame(raf);raf=0;}
+  function clearSelection(){selected=null;$("languageCard").hidden=true;}
+  function replay(){
+    stop();clearSelection();progress=0;zoom=42;centerX=W*.52;centerY=H*.43;
+    if(reducedMotion){finish();return}
+    playing=true;render();raf=requestAnimationFrame(tick);
+  }
+  function finish(){
+    stop();progress=DURATION;zoom=1;centerX=W/2;centerY=H/2;clearSelection();render();
+  }
+  function enterExplore(){
+    if(progress<DURATION){finish();}
+    stop();
+  }
+  function adjustZoom(multiplier,sx=viewport.w/2,sy=viewport.h/2){
+    enterExplore();
+    const at=screenToWorld(sx,sy);
+    zoom=cap(zoom*multiplier,1,18);
+    centerX=at.x-(sx-viewport.w/2)/(viewport.scale*zoom);
+    centerY=at.y-(sy-viewport.h/2)/(viewport.scale*zoom);
+    clampCenter();clearSelection();render();
+  }
+  function selectAt(sx,sy){
+    enterExplore();
+    const at=screenToWorld(sx,sy);if(at.x<0||at.x>=W||at.y<0||at.y>=H)return;
+    const line=rows[cap(Math.floor(at.y/ROW),0,rows.length-1)];
+    selected=line.find(word=>at.x>=word.x&&at.x<=word.x+word.width+3)||null;
+    if(!selected){clearSelection();render();return}
+    if(zoom<7){zoom=7;centerX=selected.x+selected.width/2;centerY=selected.y;clampCenter();}
+    const [language,phrase]=LANGUAGES[selected.id];
+    $("languageName").textContent=language;$("languagePhrase").textContent=phrase;$("languageCard").hidden=false;render();
+  }
+  function updateMessage(){
+    const name=$("recipient").value.trim(),note=$("note").value.trim();
+    $("stageLabel").textContent=name?"A message for "+name:"A message for someone special";
+    $("endTitle").textContent=name?"For "+name:"";
+    $("endNote").textContent=note;render();
+  }
+  function notice(text){$("notice").textContent=text;}
+  function busy(on){
+    runningBuild=on;
+    for(const id of ["makeButton","saveImage","exportGift","photoInput","palette","fit","demoButton"])$(id).disabled=on;
+  }
+  async function refresh(play=true){
+    if(runningBuild)return;
+    busy(true);notice("Arranging the words…");
+    try{
+      await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+      buildTextures();if(play)replay();else finish();notice("Ready. Your photo never leaves this browser.");
+    }catch(error){console.error(error);notice("Could not build the portrait. Try a smaller photo.");}
+    finally{busy(false)}
+  }
+  function loadImage(data){
+    return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Image could not be decoded."));img.src=data;});
+  }
+  async function openFile(file){
+    if(!file)return;
+    if(!file.type.startsWith("image/")||file.size>35*1024*1024){notice("Choose an image smaller than 35 MB.");return}
+    if(runningBuild)return;
+    busy(true);const token=++job;const url=URL.createObjectURL(file);
+    try{
+      const img=await loadImage(url);if(token!==job)return;
+      // Keep a compact, local copy for portable gift export.
+      const [iw,ih]=dimensions(img),ratio=Math.min(1,1800/Math.max(iw,ih));
+      const normalized=makeCanvas(Math.max(1,Math.round(iw*ratio)),Math.max(1,Math.round(ih*ratio)));
+      const n=normalized.getContext("2d");n.fillStyle="#100e17";n.fillRect(0,0,normalized.width,normalized.height);n.drawImage(img,0,0,normalized.width,normalized.height);
+      imageSource=normalized;imageData=normalized.toDataURL("image/jpeg",.9);sourceName=file.name;
+      $("photoName").textContent=sourceName;buildTextures();replay();notice("Photo ready. Adjust the framing if needed.");
+    }catch(error){console.error(error);notice("Could not open that image. Try a JPG, PNG or WebP file.");}
+    finally{URL.revokeObjectURL(url);busy(false);$("photoInput").value="";}
+  }
+  function download(blob,name){
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function savePNG(){
+    if(runningBuild)return;
+    const output=makeCanvas(W,H),g=output.getContext("2d");g.fillStyle="#15121d";g.fillRect(0,0,W,H);g.drawImage(portrait,0,0);
+    output.toBlob(blob=>{if(blob){download(blob,"word-portrait.png");notice("Portrait PNG ready.");}else notice("Could not export the PNG.");},"image/png");
+  }
+  function saveGift(){
+    if(runningBuild)return;
+    const settings={mode:"gift",recipient:$("recipient").value,note:$("note").value,palette:$("palette").value,fit:$("fit").value,photo:imageData,photoName:sourceName};
+    const copy=document.documentElement.cloneNode(true);
+    copy.classList.remove("unused");
+    copy.querySelector("body").className="";
+    // Serialize user text safely into a non-executable JSON block.
+    copy.querySelector("#giftData").textContent=JSON.stringify(settings).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+    // Canvas pixels are rebuilt by the script when the recipient opens the HTML.
+    copy.querySelector("#scene").removeAttribute("width");copy.querySelector("#scene").removeAttribute("height");
+    copy.querySelector("#languageCard").hidden=true;
+    copy.querySelector("#stageCopy").hidden=false;copy.querySelector("#stageCopy").removeAttribute("style");
+    copy.querySelector("#endCopy").hidden=true;copy.querySelector("#notice").textContent="";
+    // Don't propagate a disabled state or file selection into the exported document.
+    copy.querySelectorAll("[disabled]").forEach(el=>el.removeAttribute("disabled"));
+    download(new Blob(["<!doctype html>\n",copy.outerHTML],{type:"text/html;charset=utf-8"}),"love-in-letters-gift.html");
+    notice("Gift page saved. Send the HTML file to someone you trust.");
+  }
+
+  $("playPause").addEventListener("click",()=>{
+    if(playing){stop();render();return}
+    if(progress>=DURATION){replay();return}
+    playing=true;last=0;render();raf=requestAnimationFrame(tick);
+  });
+  $("replay").addEventListener("click",replay);
+  $("makeButton").addEventListener("click",replay);
+  $("timeline").addEventListener("input",e=>{stop();clearSelection();progress=Number(e.target.value);if(progress===DURATION){finish();return}applyCamera();render();});
+  $("zoomIn").addEventListener("click",()=>adjustZoom(1.7));
+  $("zoomOut").addEventListener("click",()=>adjustZoom(1/1.7));
+  $("resetView").addEventListener("click",finish);
+  $("recipient").addEventListener("input",updateMessage);
+  $("note").addEventListener("input",updateMessage);
+  $("palette").addEventListener("change",()=>refresh(false));
+  $("fit").addEventListener("change",()=>refresh(false));
+  $("photoInput").addEventListener("change",e=>openFile(e.target.files[0]));
+  $("demoButton").addEventListener("click",()=>{if(runningBuild)return;imageSource=demoHeart();imageData="";sourceName="Demo heart";$("photoName").textContent=sourceName;refresh(true);});
+  $("saveImage").addEventListener("click",savePNG);
+  $("exportGift").addEventListener("click",saveGift);
+  $("editToggle").addEventListener("click",()=>{
+    document.body.classList.toggle("viewer");$("editToggle").textContent=document.body.classList.contains("viewer")?"Show editor":"Hide editor";
+  });
+  const upload=$("uploadBox");
+  upload.addEventListener("dragover",e=>{e.preventDefault();upload.classList.add("dragover")});
+  upload.addEventListener("dragleave",()=>upload.classList.remove("dragover"));
+  upload.addEventListener("drop",e=>{e.preventDefault();upload.classList.remove("dragover");openFile(e.dataTransfer.files[0]);});
+  const point=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+  canvas.addEventListener("pointerdown",e=>{
+    if(!started||dragging||e.button!==0)return;
+    const p=point(e);dragging={id:e.pointerId,startX:p.x,startY:p.y,x:p.x,y:p.y,moved:false};canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove",e=>{
+    if(!dragging||dragging.id!==e.pointerId)return;
+    const p=point(e);if(!dragging.moved&&Math.hypot(p.x-dragging.startX,p.y-dragging.startY)<5)return;
+    dragging.moved=true;enterExplore();clearSelection();const scale=viewport.scale*zoom;
+    centerX-=(p.x-dragging.x)/scale;centerY-=(p.y-dragging.y)/scale;dragging.x=p.x;dragging.y=p.y;clampCenter();render();
+  });
+  canvas.addEventListener("pointerup",e=>{
+    if(!dragging||dragging.id!==e.pointerId)return;
+    const wasMove=dragging.moved;dragging=null;if(!wasMove){const p=point(e);selectAt(p.x,p.y);}
+  });
+  canvas.addEventListener("pointercancel",()=>{dragging=null;});
+  canvas.addEventListener("wheel",e=>{e.preventDefault();const p=point(e);adjustZoom(Math.exp(-e.deltaY*.002),p.x,p.y);},{passive:false});
+  canvas.addEventListener("keydown",e=>{
+    if(e.key==="+"||e.key==="="){e.preventDefault();adjustZoom(1.7);}
+    else if(e.key==="-"){e.preventDefault();adjustZoom(1/1.7);}
+    else if(e.key==="Enter"){e.preventDefault();selectAt(viewport.w/2,viewport.h/2);}
+    else if(e.key==="Escape"||e.key==="0"){finish();}
+    else if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){
+      e.preventDefault();enterExplore();clearSelection();
+      const step=45/(viewport.scale*zoom);
+      centerX+=e.key==="ArrowLeft"?-step:e.key==="ArrowRight"?step:0;
+      centerY+=e.key==="ArrowUp"?-step:e.key==="ArrowDown"?step:0;clampCenter();render();
+    }
+  });
+  new ResizeObserver(resize).observe(canvas);
+
+  async function init(){
+    busy(true);
+    try{
+      const settings=JSON.parse($("giftData").textContent||"null");
+      imageSource=demoHeart();
+      if(settings?.mode==="gift"){
+        giftMode=true;document.body.classList.add("viewer","gift");
+        $("recipient").value=settings.recipient||"";$("note").value=settings.note||"";
+        $("palette").value=Object.hasOwn(colors,settings.palette)?settings.palette:"rose";
+        $("fit").value=settings.fit==="contain"?"contain":"cover";
+        if(settings.photo){imageSource=await loadImage(settings.photo);imageData=settings.photo;sourceName=settings.photoName||"Photo";}
+        $("photoName").textContent=sourceName;
+      }
+      if(document.fonts?.ready)await document.fonts.ready;
+      buildGlyphs();buildTextures();started=true;resize();updateMessage();replay();
+      notice("Ready to personalize.");
+    }catch(error){console.error(error);notice("Unable to prepare the portrait. Reload in a modern browser.");}
+    finally{busy(false)}
+  }
+  init();
+})();
+</script>
+</body>
+</html>
