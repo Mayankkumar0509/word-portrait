@@ -1,5 +1,5 @@
 // Common translations; wording may vary by dialect, gender and context.
-const LANGUAGES = [
+const DEFAULT_LANGUAGES  = [
   ["English","I love you"],["Hindi","मुझे तुमसे प्यार है"],["Spanish","Te amo"],
   ["French","Je t’aime"],["Italian","Ti amo"],["German","Ich liebe dich"],
   ["Portuguese","Eu te amo"],["Russian","Я тебя люблю"],["Japanese","愛してる"],
@@ -23,3 +23,5 @@ const LANGUAGES = [
   ["Indonesian","Aku cinta kamu"],["Malay","Saya cinta awak"],["Filipino","Mahal kita"],
   ["Swahili","Nakupenda"],["Afrikaans","Ek is lief vir jou"],["Esperanto","Mi amas vin"]
 ];
+
+let LANGUAGES = DEFAULT_LANGUAGES;

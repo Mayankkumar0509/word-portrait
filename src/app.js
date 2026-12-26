@@ -22,7 +22,66 @@
   function rng(seed) {
     return () => {seed = (Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   }
+  function updateCustomText() {
+      const customText = $("customText").value.trim();
+
+      if (!customText) {
+          LANGUAGES = DEFAULT_LANGUAGES;
+
+          $("introText").textContent = "I love you.";
+          $("stageSub").textContent =
+              "Sixty languages, one feeling.";
+
+          $("languageMeaning").hidden = false;
+
+      } else {
+          const lines = customText
+              .split(/\r?\n/)
+              .map(line => line.trim())
+              .filter(Boolean)
+              .slice(0, 20);
+
+          LANGUAGES = lines.map((line, index) => {
+              const separator = line.indexOf("|");
+
+              if (separator > 0) {
+                  return [
+                      line.slice(0, separator).trim(),
+                      line.slice(separator + 1).trim().slice(0, 120)
+                  ];
+              }
+
+              return [
+                  "Message " + (index + 1),
+                  line.slice(0, 120)
+              ];
+          }).filter(item => item[1]);
+
+          if (!LANGUAGES.length) {
+              LANGUAGES = DEFAULT_LANGUAGES;
+          }
+
+          $("introText").textContent = LANGUAGES[0][1];
+
+          $("stageSub").textContent =
+              "A picture made from your words.";
+
+          $("languageMeaning").hidden =
+              LANGUAGES !== DEFAULT_LANGUAGES;
+      }
+
+      $("introText").classList.toggle(
+          "long-intro",
+          $("introText").textContent.length > 27
+      );
+
+      clearSelection();
+  }
+
+
+
   function buildGlyphs(){
+    updateCustomText();
     const g=glyphs.getContext("2d");g.clearRect(0,0,W,H);g.font=font;g.textBaseline="middle";g.fillStyle="#fff";
     const random=rng(123456); rows=[];totalWords=0;
     const widths=LANGUAGES.map(([_,phrase])=>Math.max(12,g.measureText(phrase).width));
@@ -84,7 +143,13 @@
     s.putImageData(pixels,0,0);
     const p=portrait.getContext("2d");p.globalCompositeOperation="source-over";p.clearRect(0,0,W,H);p.drawImage(glyphs,0,0);
     p.globalCompositeOperation="source-in";p.drawImage(sample,0,0,W,H);p.globalCompositeOperation="source-over";
-    $("wordCount").textContent=totalWords.toLocaleString()+" phrases · "+LANGUAGES.length+" languages";
+    $("wordCount").textContent =
+    totalWords.toLocaleString() +
+    " phrases · " +
+    LANGUAGES.length +
+    (LANGUAGES === DEFAULT_LANGUAGES
+        ? " languages"
+        : " custom messages");
   }
   function resize(){
     const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
@@ -193,7 +258,7 @@
     busy(true);notice("Arranging the words…");
     try{
       await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
-      buildTextures();if(play)replay();else finish();notice("Ready. Your photo never leaves this browser.");
+      buildGlyphs();buildTextures();if(play)replay();else finish();notice("Ready. Your photo never leaves this browser.");
     }catch(error){console.error(error);notice("Could not build the portrait. Try a smaller photo.");}
     finally{busy(false)}
   }
@@ -222,12 +287,15 @@
   }
   function savePNG(){
     if(runningBuild)return;
+    buildGlyphs();
+    buildTextures();
+    finish();
     const output=makeCanvas(W,H),g=output.getContext("2d");g.fillStyle="#15121d";g.fillRect(0,0,W,H);g.drawImage(portrait,0,0);
     output.toBlob(blob=>{if(blob){download(blob,"word-portrait.png");notice("Portrait PNG ready.");}else notice("Could not export the PNG.");},"image/png");
   }
   function saveGift(){
     if(runningBuild)return;
-    const settings={mode:"gift",recipient:$("recipient").value,note:$("note").value,palette:$("palette").value,fit:$("fit").value,photo:imageData,photoName:sourceName};
+    const settings={mode:"gift",recipient:$("recipient").value,note:$("note").value,palette:$("palette").value,fit:$("fit").value,photo:imageData,photoName:sourceName,customText: $("customText").value};
     const copy=document.documentElement.cloneNode(true);
     copy.classList.remove("unused");
     copy.querySelector("body").className="";
@@ -250,7 +318,9 @@
     playing=true;last=0;render();raf=requestAnimationFrame(tick);
   });
   $("replay").addEventListener("click",replay);
-  $("makeButton").addEventListener("click",replay);
+  $("makeButton").addEventListener("click", () => {
+        refresh(true);
+    })
   $("timeline").addEventListener("input",e=>{stop();clearSelection();progress=Number(e.target.value);if(progress===DURATION){finish();return}applyCamera();render();});
   $("zoomIn").addEventListener("click",()=>adjustZoom(1.7));
   $("zoomOut").addEventListener("click",()=>adjustZoom(1/1.7));
@@ -308,7 +378,9 @@
       imageSource=demoHeart();
       if(settings?.mode==="gift"){
         giftMode=true;document.body.classList.add("viewer","gift");
-        $("recipient").value=settings.recipient||"";$("note").value=settings.note||"";
+        $("recipient").value = settings.recipient || "";
+        $("note").value = settings.note || "";
+        $("customText").value = settings.customText || "";
         $("palette").value=Object.hasOwn(colors,settings.palette)?settings.palette:"rose";
         $("fit").value=settings.fit==="contain"?"contain":"cover";
         if(settings.photo){imageSource=await loadImage(settings.photo);imageData=settings.photo;sourceName=settings.photoName||"Photo";}

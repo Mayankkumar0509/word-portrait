@@ -67,3 +67,17 @@ body.gift .topbar{justify-content:center}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .small-label{max-width:100%;overflow-wrap:anywhere}
 .end-copy h2{max-width:100%;overflow-wrap:anywhere}
+.field-help {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+#introText {
+    max-width: 95%;
+    overflow-wrap: anywhere;
+}
+
+#introText.long-intro {
+    font-size: clamp(26px, 5vw, 55px);
+}

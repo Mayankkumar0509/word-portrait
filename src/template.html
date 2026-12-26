@@ -27,7 +27,7 @@
         <div class="language-card" id="languageCard" hidden>
           <span id="languageName"></span>
           <strong id="languagePhrase"></strong>
-          <small>“I love you”</small>
+          <small id="languageMeaning">“I love you”</small>
         </div>
         <div class="end-copy" id="endCopy" hidden><h2 id="endTitle"></h2><p id="endNote"></p></div>
         <div class="stage-foot"><span id="phaseLabel">The first words</span><span id="wordCount">60 languages</span></div>
@@ -51,6 +51,22 @@
         <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" class="visually-hidden">
       </label>
       <button id="demoButton" class="text-button" type="button">Use demo heart instead</button>
+      
+      <div class="field">
+          <label for="customText">Custom portrait text</label>
+
+          <textarea
+              id="customText"
+              rows="4"
+              maxlength="1800"
+              placeholder="Happy Birthday"
+          ></textarea>
+
+          <small class="field-help">
+              Leave empty to use I love you in 60 languages.
+              Enter one custom message per line.
+          </small>
+      </div>
       <div class="field"><label for="recipient">For</label><input id="recipient" type="text" placeholder="Someone special" maxlength="60"></div>
       <div class="field"><label for="note">Your message</label><textarea id="note" maxlength="240" rows="3" placeholder="Every language leads back to you."></textarea></div>
       <div class="field"><label for="palette">Color mood</label><select id="palette"><option value="rose">Rose dusk</option><option value="gold">Candlelight</option><option value="blue">Moonlight</option></select></div>
